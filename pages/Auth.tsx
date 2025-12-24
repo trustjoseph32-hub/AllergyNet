@@ -2,7 +2,24 @@
 import React, { useState } from 'react';
 import { useStore } from '../services/store';
 import { Button } from '../components/Button';
-import { Mail, Lock, User, ArrowRight, Sparkles, ShieldCheck, Heart, Zap } from 'lucide-react';
+import { Mail, Lock, User, ArrowRight, Sparkles, ShieldCheck, Heart, Zap, Apple, Flower2, Cat } from 'lucide-react';
+
+const BrandingHeader: React.FC<{ className?: string }> = ({ className = "" }) => (
+  <div className={`flex flex-col items-center lg:items-start ${className}`}>
+    <div className="flex gap-6 mb-4">
+      <div className="animate-float-1 w-14 h-14 bg-red-50 rounded-2xl flex items-center justify-center shadow-sm border border-red-100/50">
+        <Apple className="w-7 h-7 text-red-300" />
+      </div>
+      <div className="animate-float-2 w-14 h-14 bg-yellow-50 rounded-2xl flex items-center justify-center shadow-sm border border-yellow-100/50">
+        <Flower2 className="w-7 h-7 text-yellow-400" />
+      </div>
+      <div className="animate-float-3 w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center shadow-sm border border-blue-100/50">
+        <Cat className="w-7 h-7 text-blue-300" />
+      </div>
+    </div>
+    <div className="text-3xl font-black text-gray-900 tracking-tight mb-2">AllergyNet</div>
+  </div>
+);
 
 export const Auth: React.FC = () => {
   const { login, register } = useStore();
@@ -45,6 +62,8 @@ export const Auth: React.FC = () => {
       {/* Left Side: Brand Content (Hidden on Mobile) */}
       <div className="hidden lg:flex lg:w-1/2 relative flex-col justify-center px-16 bg-white border-r border-gray-100 overflow-hidden">
         <div className="relative z-10 max-w-lg">
+          <BrandingHeader className="mb-6" />
+          
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-50 text-green-700 text-xs font-bold uppercase tracking-wider mb-8 border border-green-100">
             <Sparkles className="w-3 h-3" /> Новое поколение терапии
           </div>
@@ -87,10 +106,9 @@ export const Auth: React.FC = () => {
       {/* Right Side: Auth Form */}
       <div className="w-full lg:w-1/2 flex items-center justify-center p-6 sm:p-12 relative z-10">
         <div className="w-full max-w-md">
-          {/* Logo (Mobile Only) */}
-          <div className="lg:hidden flex items-center justify-center gap-3 mb-8">
-            <div className="w-12 h-12 bg-green-600 rounded-2xl flex items-center justify-center text-white text-2xl shadow-lg shadow-green-600/20">🌿</div>
-            <span className="text-2xl font-black text-gray-900 tracking-tight">AllergyNet</span>
+          {/* Logo & Animated Icons (Mobile Only) */}
+          <div className="lg:hidden flex flex-col items-center mb-10">
+            <BrandingHeader />
           </div>
 
           <div className="bg-white/80 backdrop-blur-xl p-8 sm:p-10 rounded-[2.5rem] shadow-2xl shadow-gray-200/50 border border-white/50 relative overflow-hidden">
