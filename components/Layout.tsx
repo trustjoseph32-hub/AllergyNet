@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { useStore } from '../services/store';
 import { ViewState } from '../types';
-import { Menu, Home, BookOpen, Activity, MessageCircle, Award, AlertTriangle, X, LogOut, Stethoscope, Settings, ShoppingBag } from 'lucide-react';
+import { Menu, Home, BookOpen, Activity, MessageCircle, Award, AlertTriangle, X, LogOut, Stethoscope, Settings, Soup } from 'lucide-react';
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user, view, setView, triggerEmergency, logout } = useStore();
@@ -35,6 +35,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       case ViewState.DIAGNOSTICS: return 'Диагностика';
       case ViewState.ADMIN: return 'Панель Администратора';
       case ViewState.SERVICES: return 'Магазин услуг';
+      case ViewState.NUTRITION: return 'ИИ Нутрициолог';
       default: return 'AllergyNet';
     }
   };
@@ -63,10 +64,11 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           </button>
         </div>
 
-        <div className="px-4 py-2 flex-1 space-y-1">
+        <div className="px-4 py-2 flex-1 space-y-1 overflow-y-auto">
           <NavItem target={ViewState.DASHBOARD} icon={Home} label="Кабинет" />
           <NavItem target={ViewState.LESSONS} icon={BookOpen} label="Уроки" />
           <NavItem target={ViewState.DIAGNOSTICS} icon={Stethoscope} label="Диагностика" />
+          <NavItem target={ViewState.NUTRITION} icon={Soup} label="Питание" />
           <NavItem target={ViewState.DIARY} icon={Activity} label="Дневник" />
           <NavItem target={ViewState.AI_CHAT} icon={MessageCircle} label="ИИ Куратор" />
           <NavItem target={ViewState.PROFILE} icon={Award} label="Достижения" />

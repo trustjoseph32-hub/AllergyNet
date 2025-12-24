@@ -4,7 +4,7 @@ import { useStore } from '../services/store';
 import { ViewState } from '../types';
 import { ProgressBar } from '../components/ProgressBar';
 import { Button } from '../components/Button';
-import { Play, ArrowRight, TrendingUp, ShieldCheck } from 'lucide-react';
+import { Play, ArrowRight, TrendingUp, ShieldCheck, Soup, Sparkles } from 'lucide-react';
 import { LineChart, Line, ResponsiveContainer, Tooltip, Legend } from 'recharts';
 
 export const Dashboard: React.FC = () => {
@@ -63,23 +63,26 @@ export const Dashboard: React.FC = () => {
           </div>
         </div>
 
-        {/* Daily Quote / Status */}
-        <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col justify-between">
-          <div>
-            <div className="flex items-center gap-2 mb-4 text-gray-900 font-semibold">
-              <ShieldCheck className="w-5 h-5 text-blue-500" />
-              <span>Текущий фокус</span>
+        {/* AI Nutrition Widget */}
+        <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col relative overflow-hidden group">
+          <div className="absolute top-0 right-0 p-3 opacity-10 group-hover:rotate-12 transition-transform">
+             <Soup className="w-20 h-20 text-orange-600" />
+          </div>
+          <div className="relative z-10">
+            <div className="flex items-center gap-2 mb-4 text-orange-600 font-bold text-xs uppercase tracking-widest">
+              <Sparkles className="w-4 h-4" /> Новый инструмент
             </div>
-            <p className="text-lg text-gray-700 italic">
-              "Аллергия — это привычка. Вы формируете новую привычку безопасности."
+            <h3 className="font-bold text-gray-900 text-lg mb-2">Антивоспалительный рацион</h3>
+            <p className="text-sm text-gray-500 mb-6 italic">
+              "Что сегодня съесть, чтобы кожа не зудела?" — Спросите своего нутрициолога.
             </p>
           </div>
           <Button 
             variant="secondary" 
-            className="mt-4 w-full justify-between group"
-            onClick={() => setView(ViewState.DIARY)}
+            className="mt-auto w-full bg-orange-50 text-orange-700 border-orange-100 hover:bg-orange-100 font-bold"
+            onClick={() => setView(ViewState.NUTRITION)}
           >
-            Записать симптомы <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            Собрать меню
           </Button>
         </div>
       </div>
@@ -105,9 +108,9 @@ export const Dashboard: React.FC = () => {
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+        <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col">
           <h3 className="font-semibold text-gray-900 mb-4">Прогресс курса</h3>
-          <div className="space-y-4">
+          <div className="space-y-4 flex-1">
              {lessons.slice(0, 4).map(lesson => (
                <div key={lesson.id} className="flex items-center gap-3">
                  <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs ${lesson.isCompleted ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
@@ -120,7 +123,7 @@ export const Dashboard: React.FC = () => {
                </div>
              ))}
           </div>
-          <button onClick={() => setView(ViewState.LESSONS)} className="mt-4 text-sm text-green-600 font-medium hover:underline">
+          <button onClick={() => setView(ViewState.LESSONS)} className="mt-4 text-sm text-green-600 font-medium hover:underline text-left">
             Посмотреть все уроки
           </button>
         </div>

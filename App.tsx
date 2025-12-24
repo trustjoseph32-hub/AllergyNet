@@ -12,6 +12,7 @@ import { Admin } from './pages/Admin';
 import { Services } from './pages/Services';
 import { ProductDetail } from './pages/ProductDetail';
 import { Auth } from './pages/Auth';
+import { Nutritionist } from './pages/Nutritionist';
 import { ViewState } from './types';
 import { Loader2 } from 'lucide-react';
 
@@ -45,6 +46,7 @@ const Content: React.FC = () => {
     case ViewState.DIAGNOSTICS: return <Diagnostics />;
     case ViewState.SERVICES: return <Services />;
     case ViewState.PRODUCT_DETAIL: return <ProductDetail />;
+    case ViewState.NUTRITION: return <Nutritionist />;
     case ViewState.ADMIN: return <Admin />;
     default: return <Dashboard />;
   }

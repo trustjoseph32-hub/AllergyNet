@@ -9,7 +9,8 @@ export enum ViewState {
   DIAGNOSTICS = 'DIAGNOSTICS',
   ADMIN = 'ADMIN',
   SERVICES = 'SERVICES',
-  PRODUCT_DETAIL = 'PRODUCT_DETAIL' // New View for Internal Landing Page
+  PRODUCT_DETAIL = 'PRODUCT_DETAIL',
+  NUTRITION = 'NUTRITION'
 }
 
 export type UserRole = 'student' | 'admin' | 'support';
